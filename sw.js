@@ -1,10 +1,10 @@
-const V = "kunye-v7";
+const V = "kunye-v8";
 self.addEventListener("install", (e) => {
   self.skipWaiting();
   e.waitUntil(caches.open(V).then((c) => c.addAll(["./", "./index.html", "./icon.svg", "./manifest.webmanifest"])).catch(() => {}));
 });
 self.addEventListener("activate", (e) => {
-  e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x !== V).map((x) => caches.delete(x)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x.startsWith("kunye-v") && x !== V).map((x) => caches.delete(x)))).then(() => self.clients.claim()));
 });
 self.addEventListener("fetch", (e) => {
   const r = e.request;
