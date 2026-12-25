@@ -142,6 +142,51 @@
   .kapi .tema-dugme { position:absolute; top:calc(12px + env(safe-area-inset-top)); right:12px; }
   .kapi .paylasBtn { position:absolute; top:calc(12px + env(safe-area-inset-top)); right:60px; }
   @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
+/* ===== iPhone tarzı görünüm: kitaplık · Mehmet Karadeniz, 2026-2027 =====
+   Yalnız görünüm katmanı; yukarıdaki kuralları ezer, işlevlere dokunmaz. */
+:root { --yesil:#0d5b47; --yesil-koyu:#0a4838; --yesil-acik:#e2efea; --murekkep:#10201b; --soluk:#5f6d68; --kagit:#fff; --yuzey:#f1f4f2; --cizgi:#dbe2de; --pirinc:#a87413; --serif:ui-serif,"New York","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; }
+  :root[data-theme="dark"] { --yesil:#1f7a62; --yesil-koyu:#1a6652; --yesil-acik:#16302a; --murekkep:#f1f6f3; --soluk:#9dada7; --kagit:#050807; --yuzey:#151b19; --cizgi:#2a3430; --pirinc:#e0b050; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,Roboto,"Segoe UI",system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+  header { background:var(--kagit); border:0; padding:calc(16px + env(safe-area-inset-top)) 20px 10px; }
+  .marka img { width:44px; height:44px; border-radius:11px; }
+  .marka b { font-size:30px; letter-spacing:-.6px; }
+  .surum { font-size:13px; }
+  .sag { gap:8px; }
+  button.tema-dugme, button.paylasBtn { width:38px; height:38px; border:0; border-radius:50%; background:var(--yuzey); color:var(--yesil); }
+  :root[data-theme="dark"] button.tema-dugme, :root[data-theme="dark"] button.paylasBtn { color:#7fd3ba; }
+  button.mini { border:0; background:var(--yuzey); border-radius:999px; }
+  .karsilama { margin:6px 20px 8px; border-radius:22px; padding:16px 18px; background:linear-gradient(135deg,#0d5b47,#12806a); max-width:520px; }
+  @media (min-width:600px) { .karsilama { margin:6px auto 8px; } }
+  .karsilama .k-ad { font-family:var(--serif); font-size:21px; letter-spacing:-.2px; } .karsilama .k-okul { font-size:14px; opacity:.92; }
+  main { padding:8px 20px 4px; }
+  .kart { background:none; border:0; border-radius:0; padding:0; margin-bottom:34px; }
+  h2 { font-family:var(--serif); font-size:25px; font-weight:700; letter-spacing:-.4px; }
+  button, label.dugme { border-radius:16px; min-height:52px; padding:15px 14px; font-size:17px; }
+  button.ikincil, label.dugme.ikincil { border:0; background:var(--yuzey); color:var(--yesil); }
+  /* Alan adı solda, değer sağda: tek parça form */
+  .kart:has(#baslik) { display:grid; grid-template-columns:112px minmax(0,1fr); background:var(--yuzey); border-radius:24px; padding:18px 18px 18px; }
+  .kart:has(#baslik)>h2, .kart:has(#baslik)>button, .kart:has(#baslik)>#isbnDurum { grid-column:1/-1; }
+  .kart:has(#baslik) .satir, .kart:has(#baslik) .satir>div { display:contents; }
+  .kart:has(#baslik) label { margin:0; padding:12px 10px 12px 0; font-size:15px; line-height:1.25; align-self:stretch; display:flex; align-items:center; border-bottom:.5px solid var(--cizgi); color:var(--murekkep); overflow-wrap:anywhere; }
+  .kart:has(#baslik) input[type=text] { border:0; border-bottom:.5px solid var(--cizgi); border-radius:0; background:none; padding:15px 0; font-size:17px; min-width:0; }
+  .kart:has(#baslik) input.bos { background:none; border-bottom:2px solid var(--pirinc); }
+  .kart:has(#baslik) input:focus { box-shadow:none; border-bottom:2px solid var(--yesil); }
+  .kart:has(#baslik) button.ikincil { background:var(--kagit); }
+  .kart:has(#baslik) #btnKaydet { margin-top:20px; }
+  input[type=text], input[type=password], select { border:0; background-color:var(--yuzey); border-radius:14px; font-size:17px; }
+  #onizleme { border:0; border-radius:20px; }
+  .ipucu { font-size:14px; line-height:1.45; margin-bottom:14px; }
+  /* İmza: her kayıt raftaki bir kitap kapağıyla görünür */
+  .kayit { border:0; border-radius:0; background:none; margin:0; padding:12px 0; gap:14px; border-bottom:.5px solid var(--cizgi); }
+  .kayit::before { content:""; flex:none; width:44px; height:62px; border-radius:3px 7px 7px 3px; background:linear-gradient(90deg,rgba(0,0,0,.28) 0 2px,rgba(255,255,255,.28) 3px 4px,transparent 7px),linear-gradient(150deg,#1c8a70,#0a4838); box-shadow:0 6px 12px -5px rgba(0,30,20,.55); }
+  .kayit:nth-child(3n+2)::before { background:linear-gradient(90deg,rgba(0,0,0,.28) 0 2px,rgba(255,255,255,.28) 3px 4px,transparent 7px),linear-gradient(150deg,#3f6fa8,#1c3b66); }
+  .kayit:nth-child(3n)::before { background:linear-gradient(90deg,rgba(0,0,0,.28) 0 2px,rgba(255,255,255,.28) 3px 4px,transparent 7px),linear-gradient(150deg,#a5533f,#6a2a22); }
+  .kayit.eksik-kayit::before { background:linear-gradient(90deg,rgba(0,0,0,.2) 0 2px,rgba(255,255,255,.4) 3px 4px,transparent 7px),linear-gradient(150deg,#e2b95a,#a87413); }
+  .kayit .ad { font-size:18px; } .kayit .alt, .kayit .eksik-not, .kayit .aktarim-not { font-size:14px; }
+  button.sil { border:0; border-radius:999px; background:var(--yuzey); padding:8px 13px; }
+  #yonetim { background:var(--yuzey); border-radius:22px; padding:16px 18px; } .ayar>summary { font-size:17px; } #yonetim select, #yonetim input, #yonetim button.ikincil { background-color:var(--kagit); }
+  .eksik { border:0; border-radius:20px; background:#faf0d7; padding:16px; }
+  .kapi-kart { background:none; border:0; } .kapi-kart img { width:112px; height:112px; border-radius:26px; box-shadow:0 18px 36px -14px rgba(5,60,45,.6); margin-bottom:22px; } .kapi-kart h1 { font-size:42px; letter-spacing:-1px; } .kapi-kart p { font-size:17px; } .kapi-kart button { border-radius:999px; margin-top:16px; }
 </style>
 </head>
 <body>
@@ -159,7 +204,7 @@
   </div>
 </div>
 <header>
-  <div class="marka"><img src="icon.svg" alt=""><div><b>Künye <span style="font-size:11px;font-weight:600;color:var(--soluk)">v3.10.1</span></b><span class="surum">Mehmet Karadeniz</span></div></div>
+  <div class="marka"><img src="icon.svg" alt=""><div><b>Künye <span style="font-size:11px;font-weight:600;color:var(--soluk)">v3.11</span></b><span class="surum">Mehmet Karadeniz</span></div></div>
   <div class="sag"><button type="button" class="paylasBtn"></button><button type="button" class="tema-dugme" aria-label="Koyu moda geç"></button><div id="kullanici" hidden><button id="btnCikis" class="mini">Çıkış</button></div></div>
 </header>
 <div id="karsilama" class="karsilama" hidden>
@@ -218,7 +263,7 @@
 
   <div class="kart">
     <h2>Kitap bilgileri</h2>
-    <label>Demirbaş no (otomatik, değiştirilebilir)</label><input type="text" id="demirbas" inputmode="numeric">
+    <label>Demirbaş no</label><input type="text" id="demirbas" placeholder="Otomatik, değiştirilebilir" inputmode="numeric">
     <label>Kitap adı</label><input type="text" id="baslik">
     <label>Yayınevi</label><input type="text" id="yayinevi">
     <div class="satir">
