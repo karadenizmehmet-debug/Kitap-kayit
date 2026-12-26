@@ -187,6 +187,14 @@
   #yonetim { background:var(--yuzey); border-radius:22px; padding:16px 18px; } .ayar>summary { font-size:17px; } #yonetim select, #yonetim input, #yonetim button.ikincil { background-color:var(--kagit); }
   .eksik { border:0; border-radius:20px; background:#faf0d7; padding:16px; }
   .kapi-kart { background:none; border:0; } .kapi-kart img { width:112px; height:112px; border-radius:26px; box-shadow:0 18px 36px -14px rgba(5,60,45,.6); margin-bottom:22px; } .kapi-kart h1 { font-size:42px; letter-spacing:-1px; } .kapi-kart p { font-size:17px; } .kapi-kart button { border-radius:999px; margin-top:16px; }
+  /* ===== Telif sayfası: açık kitap ve okunan künye alanı · Mehmet Karadeniz, 2026-2027 ===== */
+  .karsilama { padding:12px 18px; } .karsilama .k-ad { font-size:18px; }
+  .cekim { border-radius:28px; padding:20px 18px 18px; background:radial-gradient(120% 90% at 50% 0,#1c8a70,#0a4838); box-shadow:0 22px 40px -24px rgba(5,60,45,.8); }
+  .telif { display:block; width:100%; filter:drop-shadow(0 16px 18px rgba(0,20,14,.45)); margin-bottom:8px; }
+  .cekim label.dugme { background:#fff; color:#0a4838; display:flex; align-items:center; justify-content:center; gap:10px; font-weight:700; } .cekim label.dugme svg { width:26px; height:26px; }
+  .cekim label.dugme.ikincil, :root[data-theme="dark"] .cekim label.dugme.ikincil { background:rgba(255,255,255,.16); color:#fff; font-weight:600; }
+  /* Kayıt yokken indirme düğmeleri ve açıklamalar yer kaplamaz */
+  .kart:has(#sayi.sifir) :is(.ipucu,#btnExcel,#btnExcelHepsi), .kart:has(#sayiEksik.sifir) { display:none; }
 </style>
 </head>
 <body>
@@ -204,7 +212,7 @@
   </div>
 </div>
 <header>
-  <div class="marka"><img src="icon.svg" alt=""><div><b>Künye <span style="font-size:11px;font-weight:600;color:var(--soluk)">v3.11</span></b><span class="surum">Mehmet Karadeniz</span></div></div>
+  <div class="marka"><img src="icon.svg" alt=""><div><b>Künye <span style="font-size:11px;font-weight:600;color:var(--soluk)">v3.12</span></b><span class="surum">Mehmet Karadeniz</span></div></div>
   <div class="sag"><button type="button" class="paylasBtn"></button><button type="button" class="tema-dugme" aria-label="Koyu moda geç"></button><div id="kullanici" hidden><button id="btnCikis" class="mini">Çıkış</button></div></div>
 </header>
 <div id="karsilama" class="karsilama" hidden>
@@ -241,9 +249,10 @@
   </details>
 
   <div class="kart">
-    <h2>Fotoğraf</h2>
-    <label class="dugme" for="dosyaKamera">Telif sayfasının fotoğrafını çek</label>
-    <label class="dugme ikincil" for="dosyaGaleri">Galeriden seç</label>
+    <div class="cekim"><svg class="telif" viewBox="0 0 300 170" aria-hidden="true"><path d="M150 24C120 8 70 8 34 16v128c36-8 86-8 116 8z" fill="#fffdf6"/><path d="M150 24c30-16 80-16 116-8v128c-36-8-86-8-116 8z" fill="#f6f1e2"/><path d="M150 24v128" stroke="#cbbf9e" stroke-width="2"/><g stroke="#b9ae93" stroke-width="3" stroke-linecap="round"><path d="M54 40h58M54 54h70M54 68h46"/></g><g stroke="#8d7f5c" stroke-width="3.5" stroke-linecap="round"><path d="M178 42h64M178 56h48M178 70h56"/></g><g fill="#2b2618"><path d="M178 94h3v26h-3zM184 94h2v26h-2zM189 94h4v26h-4zM196 94h2v26h-2zM201 94h3v26h-3zM207 94h2v26h-2zM212 94h4v26h-4zM219 94h2v26h-2zM224 94h3v26h-3zM230 94h2v26h-2z"/></g><g fill="none" stroke="#e0b050" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M164 46V30h16M240 30h16v16M256 112v16h-16M180 128h-16v-16"/></g></svg>
+      <label class="dugme" for="dosyaKamera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 20 19H4a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 4 8Z"/><circle cx="12" cy="13" r="3.6"/></svg>Telif sayfasını çek</label>
+      <label class="dugme ikincil" for="dosyaGaleri">Galeriden seç</label>
+    </div>
     <input type="file" id="dosyaKamera" accept="image/*" capture="environment">
     <input type="file" id="dosyaGaleri" accept="image/*">
     <img id="onizleme" alt="Önizleme">
@@ -1194,6 +1203,10 @@ $("btnAnahtarKaydet").onclick = async () => {
     bs[i].addEventListener("click", function () { paylas(this); });
   }
 })();
+</script>
+<script>
+// Liste boşken gereksiz düğmeler gizlenir
+["sayi","sayiEksik"].forEach(function(id){var e=document.getElementById(id),y=function(){e.classList.toggle("sifir",e.textContent.trim()==="0")};new MutationObserver(y).observe(e,{childList:true,characterData:true,subtree:true});y()});
 </script>
 </body>
 </html>
